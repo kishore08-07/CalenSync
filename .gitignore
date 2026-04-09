@@ -23,6 +23,10 @@
 # misc
 .DS_Store
 *.pem
+.eslintcache
+.swc/
+.turbo/
+dist/
 
 # debug
 npm-debug.log*
@@ -35,6 +39,12 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# local editor settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 # typescript
 *.tsbuildinfo

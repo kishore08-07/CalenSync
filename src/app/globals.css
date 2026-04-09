@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --app-bg-color: #eef2ff;
+  --app-bg-image: radial-gradient(at 20% 20%, rgba(255, 255, 255, 0.7) 0px, transparent 40%),
+    radial-gradient(at 80% 0%, rgba(129, 140, 248, 0.22) 0px, transparent 35%),
+    radial-gradient(at 0% 100%, rgba(56, 189, 248, 0.18) 0px, transparent 40%),
+    linear-gradient(135deg, #f8fbff 0%, #e9ecff 45%, #d9e8ff 100%);
+  --theme-text: #10203c;
+  --theme-muted: rgba(16, 32, 60, 0.66);
+  --theme-border: rgba(16, 32, 60, 0.12);
+  --theme-surface: rgba(255, 255, 255, 0.38);
+  --theme-surface-strong: rgba(255, 255, 255, 0.58);
+  --theme-chip: rgba(255, 255, 255, 0.7);
+  --theme-panel: rgba(255, 255, 255, 0.28);
+  --theme-shadow: 0 28px 70px -20px rgba(40, 53, 102, 0.24), 0 10px 30px -16px rgba(40, 53, 102, 0.18);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[data-theme="dark"] {
+  --app-bg-color: #0f172a;
+  --app-bg-image: radial-gradient(at 40% 20%, hsla(280, 100%, 74%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(340, 100%, 76%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(22, 100%, 77%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, hsla(242, 100%, 70%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, hsla(343, 100%, 76%, 0.4) 0px, transparent 50%);
+  --theme-text: #f8fafc;
+  --theme-muted: rgba(248, 250, 252, 0.62);
+  --theme-border: rgba(255, 255, 255, 0.18);
+  --theme-surface: rgba(255, 255, 255, 0.1);
+  --theme-surface-strong: rgba(255, 255, 255, 0.16);
+  --theme-chip: rgba(255, 255, 255, 0.15);
+  --theme-panel: rgba(255, 255, 255, 0.1);
+  --theme-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.5), 0 8px 24px -4px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--theme-text);
+  background-color: var(--app-bg-color);
+  background-image: var(--app-bg-image);
+  background-attachment: fixed;
+  background-size: cover;
+  animation: ambient-flow 20s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-flow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--theme-panel);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.theme-text {
+  color: var(--theme-text);
+}
+
+.theme-muted {
+  color: var(--theme-muted);
+}
+
+.theme-border {
+  border-color: var(--theme-border);
+}
+
+.theme-surface {
+  background: var(--theme-surface);
+}
+
+.theme-surface-strong {
+  background: var(--theme-surface-strong);
+}
+
+.theme-chip {
+  background: var(--theme-chip);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+.glass-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  color: white;
+}
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+.glass-input:focus {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Sticky Note Styling */
+.sticky-note {
+  background-color: #fef3c7; /* Warm pastel yellow */
+  color: #334155; /* Slate-700 text for legibility */
+  box-shadow: 
+    -2px 4px 10px rgba(0,0,0,0.15), 
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset -10px -10px 30px rgba(0,0,0,0.03); /* subtle shading */
+  /* Asymmetric border radius for a slightly imperfect paper look */
+  border-radius: 2px 2px 12px 4px / 2px 2px 4px 12px;
+  transform: rotate(-1.5deg);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 12px;
+  background-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  /* Simulate a tiny piece of tape */
+}
+.sticky-note:focus-within, .sticky-note:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 
+    -4px 8px 16px rgba(0,0,0,0.2), 
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset -10px -10px 30px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+.sticky-note textarea {
+  color: #334155;
+}
+.sticky-note textarea::placeholder {
+  color: rgba(51, 65, 85, 0.4);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+/* Textarea styling */
+textarea {
+  font-family: var(--font-inter);
+  line-height: 1.6;
+  field-sizing: content;
+}
+
+/* Focus ring colors */
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for everything */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prevent FOUC on GSAP animations */
+.day-cell {
+  will-change: transform, opacity;
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f9f9f9'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='rgba(0,0,0,0.03)'/%3E%3C/svg%3E");
+}
+
+/* Pulse animation for "select start date" state */
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse {
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+/* Touch-friendly: prevent double-tap zoom on interactive elements */
+.touch-action-manipulation {
+  touch-action: manipulation;
+}
+
+/* Keyboard focus ring for day cells */
+.day-cell:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+html[data-theme="light"] .glass-panel {
+  box-shadow: 0 28px 70px -20px rgba(77, 93, 145, 0.25), 0 10px 30px -18px rgba(77, 93, 145, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }

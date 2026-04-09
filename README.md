@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CalenSync Planner
 
-## Getting Started
+CalenSync Planner is a frontend-only calendar app with range selection, notes, holiday cues, and a theme switcher. The experience stays fully client-side and focuses on a clear, tactile calendar workflow.
 
-First, run the development server:
+## What it does
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Pick a start date and an end date directly on the calendar grid.
+- See clear visual states for start, end, and in-between days.
+- Hover holidays to see a small illustrated tooltip.
+- Write notes for a selected date range or for the month.
+- Switch between system, light, and dark themes.
+- Save notes and theme choice locally in the browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design choices
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- The layout is split into a hero panel and a working calendar area on desktop, then collapses cleanly on smaller screens.
+- Glassmorphism is used for the main panels to create a soft layered surface.
+- GSAP is used sparingly for entry and selection feedback.
+- The state flow is handled with a reducer so date selection stays predictable.
+- Keyboard support is built into the calendar grid for accessibility.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- GSAP
+- date-fns
+- Glassmorphism styling
 
-To learn more about Next.js, take a look at the following resources:
+## Run Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies
+   npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Start the dev server
+   npm run dev
 
-## Deploy on Vercel
+3. Open the app
+   http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Optional:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Lint: npm run lint
+- Build: npm run build
+- Start production: npm start
